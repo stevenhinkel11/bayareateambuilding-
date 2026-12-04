@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Bay Area Team Building</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/photo-gallery.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/index.html">
+                <img src="/images/logo-badge.png" alt="Bay Area Team Building" class="navbar-logo">
+                <span class="logo-text">Bay Area Team Building</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/activities.html">Activities</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <main class="gallery-page">
+        <section id="missing">
+            <h1>Page not found</h1>
+            <p>Return to the <a href="/index.html">home page</a>.</p>
+        </section>
+
+        <section id="signin" hidden>
+            <h1>Event Photos</h1>
+            <form id="signin-form">
+                <label for="password">Enter the password you were sent</label>
+                <input id="password" type="password" required autocomplete="current-password">
+                <button type="submit" class="gallery-button">View photos</button>
+                <p id="signin-message" role="alert"></p>
+            </form>
+        </section>
+
+        <section id="gallery" hidden>
+            <h1 id="title"></h1>
+            <p>Click a photo to view it larger.</p>
+            <button type="button" id="slideshow" class="gallery-button">Play slideshow</button>
+            <button type="button" id="all" class="gallery-button">Download all photos</button>
+            <div class="photo-grid" id="grid"></div>
+            <p class="gallery-more">Planning your next team event? <a href="/activities.html">Explore our activities</a> or <a href="/contact.html">get in touch</a>.</p>
+        </section>
+    </main>
+
+    <dialog id="viewer" aria-label="Photo viewer">
+        <img id="large" alt="">
+        <button type="button" id="prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" id="next" aria-label="Next photo">&#8250;</button>
+        <div class="viewer-bar">
+            <span id="count"></span>
+            <button type="button" id="play">Play</button>
+            <button type="button" id="save">Download</button>
+            <button type="button" id="close">Close</button>
+        </div>
+    </dialog>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><a href="tel:650-651-8326">650-651-8326 (TEAM)</a></p>
+                <p>hello@bayareateambuilding.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bay Area Team Building, a division of Leading Edge Consulting Group LLC. All rights reserved. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/photo-gallery.js"></script>
+</body>
+</html>
