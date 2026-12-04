@@ -165,7 +165,15 @@
         return new Uint8Array(view.buffer);
     }
 
-    $('all').addEventListener('click', async () => {
+    $('all').addEventListener('click', () => $('size').showModal());
+    $('size-cancel').addEventListener('click', () => $('size').close());
+    document.querySelectorAll('#size [data-size]').forEach(choice => choice.addEventListener('click', () => {
+        $('size').close();
+        downloadAll(choice.dataset.size === 'small');
+    }));
+
+    // "Smaller" uses the screen-sized copies (up to 2000px) made for the slideshow.
+    async function downloadAll(small) {
         const button = $('all');
         const label = button.textContent;
         const parts = [], directory = [];
@@ -174,8 +182,9 @@
         try {
             for (const [index, photo] of photos.entries()) {
                 button.textContent = 'Preparing ' + (index + 1) + ' of ' + photos.length + '...';
-                const data = new Uint8Array(await (await get('photos/' + photo.name)).arrayBuffer());
-                const name = new TextEncoder().encode(photo.name);
+                const path = small ? photo.view : 'photos/' + photo.name;
+                const data = new Uint8Array(await (await get(path)).arrayBuffer());
+                const name = new TextEncoder().encode(path.split('/').pop());
                 const common = [[2, 20], [2, 0], [2, 0], [2, 0], [2, 33], [4, crc32(data)], [4, data.length], [4, data.length], [2, name.length], [2, 0]];
                 const local = record(30, [[4, 0x04034b50], ...common]);
                 const central = record(46, [[4, 0x02014b50], [2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]);
@@ -185,13 +194,13 @@
                 directorySize += central.length + name.length;
             }
             const end = record(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, photos.length], [2, photos.length], [4, directorySize], [4, offset], [2, 0]]);
-            saveBlob(new Blob([...parts, ...directory, end], { type: 'application/zip' }), 'event-photos.zip');
+            saveBlob(new Blob([...parts, ...directory, end], { type: 'application/zip' }), small ? 'event-photos-smaller.zip' : 'event-photos.zip');
             button.textContent = label;
         } catch (e) {
             button.textContent = 'Something went wrong. Reload and try again.';
         }
         button.disabled = false;
-    });
+    }
 
     $('slideshow').addEventListener('click', () => { open(0); start(); });
     $('prev').addEventListener('click', () => step(-1));
